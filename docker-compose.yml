@@ -5,10 +5,11 @@ services:
   nginx:
     command: sh -c "
       echo 'Starting static webserver at http://127.0.0.1:8080/'
-      && nginx -g 'daemon off;'
+      && exec nginx -g 'daemon off;'
       "
     # https://hub.docker.com/_/nginx
     image: 'nginx:alpine'
+    init: true
     ports:
       - '8080:80'
     restart: on-failure
